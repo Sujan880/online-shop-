@@ -495,7 +495,7 @@ async function loadProducts(){
  }catch(e){toast("পণ্য লোড: "+errorText(e))}
  if(allProducts.length===0){
   allProducts=baseProducts.map((p,i)=>({id:"demo"+i,name:p[0],category:p[1],price:p[2],oldPrice:p[3],image:p[4],description:"সুন্দর ও মানসম্পন্ন পণ্য"}));
-  for(let i=0;i<20;i++){
+  for(let i=0;i<240;i++){
    const p=baseProducts[i%baseProducts.length];
    allProducts.push({id:"demo-extra-"+i,name:p[0]+" "+(i+1),category:p[1],price:p[2]+i*10,oldPrice:p[3]+i*10,image:p[4],description:"মানসম্পন্ন পণ্য"});
   }
