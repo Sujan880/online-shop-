@@ -67,7 +67,7 @@ header{position:sticky;top:0;z-index:50}
 .searchbar{display:none;margin-top:10px}
 .searchbar.open{display:block}
 .catbar{background:#fff;border-bottom:1px solid #e5ecea;padding:0 12px}
-.slider{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;margin-bottom:13px}
+.slider{position:relative;border-radius:14px;overflow:hidden;background:#e8f5f2;aspect-ratio:16/9;margin-bottom:13px}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity .6s;cursor:pointer}
 .slide.on{opacity:1}
 .slide img{width:100%;height:100%;object-fit:cover}
@@ -320,7 +320,7 @@ function render(){
  $("count").textContent=list.length+"টি পণ্য";
  $("products").innerHTML=list.map(p=>`
  <article class="product">
- <img loading="lazy" src="${safe(p.image||fallback(p.id))}" onerror="this.src='${fallback(p.id)}'">
+ <img loading="lazy" src="${safe(p.image||fallback(p.id))}" onerror="this.onerror=null;this.src='https://loremflickr.com/600/600/product';">
  <div class="info">
  <h3>${safe(p.name)}</h3>
  <div class="price">${money(p.price)}</div>
@@ -339,7 +339,7 @@ function render(){
 }
 
 function fallback(id){
- return productImage("পণ্য");
+ return "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80";
 }
 
 window.addCart=id=>{
@@ -387,7 +387,7 @@ window.wishToggle=id=>{
 function renderWish(){
  const list=products.filter(p=>wishlist.includes(p.id));
  $("wishContent").innerHTML=list.map(p=>`
- <article class="product"><img src="${safe(p.image||fallback(p.id))}" onerror="this.src='${fallback(p.id)}'">
+ <article class="product"><img src="${safe(p.image||fallback(p.id))}" onerror="this.onerror=null;this.src='https://loremflickr.com/600/600/product';">
  <div class="info"><h3>${safe(p.name)}</h3><div class="price">${money(p.price)}</div>
  <button class="btn full" onclick="addCart('${safe(p.id)}')">কার্টে যোগ</button>
  <button class="gray full" style="margin-top:8px" onclick="wishToggle('${safe(p.id)}')">পছন্দ থেকে সরান</button>
@@ -414,7 +414,7 @@ window.detail=id=>{
  $("detail").innerHTML=`
  <button class="gray" onclick="home()">← ফিরে যান</button>
  <div style="max-width:600px;margin:auto">
- <img src="${safe(p.image||fallback(p.id))}" style="width:100%;max-height:450px;object-fit:contain" onerror="this.src='${fallback(p.id)}'">
+ <img src="${safe(p.image||fallback(p.id))}" style="width:100%;max-height:450px;object-fit:contain" onerror="this.onerror=null;this.src='https://loremflickr.com/600/600/product';">
  <h2>${safe(p.name)}</h2><div class="price">${money(p.price)}</div>
  <p>${safe(p.description||"")}</p>
  <p class="small">${safe(p.category||"")}</p>
@@ -601,25 +601,28 @@ const names=[
 ];
 const cats=["ফ্যাশন","ইলেকট্রনিক্স","হোম","কিচেন","বিউটি","অ্যাক্সেসরিজ","খেলনা","স্টেশনারি"];
 
-// পণ্যের নাম অনুযায়ী বাস্তব ফটোগ্রাফ খোঁজার জন্য keyword ভিত্তিক ছবি
+// পণ্য-ভিত্তিক বাস্তব ছবি: ক্যাটাগরি keyword দিয়ে ছবি-সার্ভিস থেকে আনা হয়।
 function productImage(name){
  const keywords={
- "টি শার্ট":"tshirt","শার্ট":"shirt","পাঞ্জাবি":"mens kurta","জিন্স":"blue jeans","প্যান্ট":"trousers",
- "জ্যাকেট":"jacket","হুডি":"hoodie","শাড়ি":"saree","কুর্তি":"kurti","জুতা":"shoes","স্যান্ডেল":"sandals",
- "ঘড়ি":"wristwatch","চশমা":"eyeglasses","ব্যাগ":"handbag","ওয়ালেট":"wallet","বেল্ট":"belt",
- "মোবাইল কভার":"phone case","হেডফোন":"headphones","ইয়ারফোন":"earbuds","চার্জার":"phone charger","পাওয়ার ব্যাংক":"power bank",
- "স্পিকার":"bluetooth speaker","কীবোর্ড":"computer keyboard","মাউস":"computer mouse","ল্যাম্প":"desk lamp","বালিশ":"pillow",
- "বেডশিট":"bedsheet","তোয়ালে":"towel","কাপ":"coffee mug","বোতল":"water bottle","রান্নার পাত্র":"cooking pot",
- "ফ্রাই প্যান":"frying pan","কুকার":"pressure cooker","টিফিন বক্স":"lunch box","খেলনা":"toy","পুতুল":"doll",
- "বল":"football","পাজল":"jigsaw puzzle","বই":"book","খাতা":"notebook","কলম":"pen","পেন্সিল":"pencil",
- "ব্যাকপ্যাক":"backpack","সানগ্লাস":"sunglasses","ফেসওয়াশ":"face wash","ক্রিম":"skin cream","শ্যাম্পু":"shampoo",
- "সাবান":"soap","পারফিউম":"perfume bottle","মেকআপ":"makeup cosmetics","লিপস্টিক":"lipstick","নেইল পলিশ":"nail polish",
- "গয়না":"jewelry","নেকলেস":"necklace","ব্রেসলেট":"bracelet","কানের দুল":"earrings","রিং":"ring jewelry",
- "ফুলদানি":"flower vase","ওয়াল ঘড়ি":"wall clock","ডেকর":"home decor","ব্রাশ":"hair brush","কিচেন":"kitchen utensils",
+ "টি শার্ট":"tshirt","শার্ট":"shirt","পাঞ্জাবি":"kurta","জিন্স":"jeans","প্যান্ট":"pants",
+ "জ্যাকেট":"jacket","হুডি":"hoodie","শাড়ি":"saree","কুর্তি":"kurti","জুতা":"shoes",
+ "স্যান্ডেল":"sandals","ঘড়ি":"wristwatch","চশমা":"eyeglasses","ব্যাগ":"handbag",
+ "ওয়ালেট":"wallet","বেল্ট":"belt","মোবাইল কভার":"phonecase","হেডফোন":"headphones",
+ "ইয়ারফোন":"earbuds","চার্জার":"phonecharger","পাওয়ার ব্যাংক":"powerbank","স্পিকার":"speaker",
+ "কীবোর্ড":"keyboard","মাউস":"computer mouse","ল্যাম্প":"lamp","বালিশ":"pillow",
+ "বেডশিট":"bedsheet","তোয়ালে":"towel","কাপ":"mug","বোতল":"water bottle",
+ "রান্নার পাত্র":"cookware","ফ্রাই প্যান":"frying pan","কুকার":"cooker","টিফিন বক্স":"lunchbox",
+ "খেলনা":"toy","পুতুল":"doll","বল":"football","পাজল":"puzzle","বই":"book",
+ "খাতা":"notebook","কলম":"pen","পেন্সিল":"pencil","ব্যাকপ্যাক":"backpack",
+ "সানগ্লাস":"sunglasses","ফেসওয়াশ":"facial cleanser","ক্রিম":"cream cosmetic",
+ "শ্যাম্পু":"shampoo bottle","সাবান":"soap","পারফিউম":"perfume bottle","মেকআপ":"makeup",
+ "লিপস্টিক":"lipstick","নেইল পলিশ":"nail polish","গয়না":"jewelry","নেকলেস":"necklace",
+ "ব্রেসলেট":"bracelet","কানের দুল":"earrings","রিং":"ring jewelry","ফুলদানি":"vase",
+ "ওয়াল ঘড়ি":"wall clock","ডেকর":"home decor","ব্রাশ":"hair brush","কিচেন":"kitchen tools",
  "ম্যাট":"floor mat","বেবি ড্রেস":"baby clothes"
  };
- const keyword=keywords[name]||"shop product";
- return "https://loremflickr.com/600/600/"+encodeURIComponent(keyword);
+ const term=keywords[name]||"product";
+ return "https://loremflickr.com/600/600/"+encodeURIComponent(term);
 }
 
 function demo(i){
@@ -685,7 +688,7 @@ let si=0,st;
 function slider(){
  const l=products.filter((_,i)=>i%Math.max(1,Math.floor(products.length/10))===0).slice(0,10);
  $("slider").classList.toggle("hidden",!l.length);
- $("slider").innerHTML=l.map((p,i)=>`<div class="slide${i===0?" on":""}" onclick="detail('${safe(p.id)}')"><img src="${safe(p.image||fallback(p.id))}" onerror="this.src='${fallback(p.id)}'"><div>${safe(p.name)} · ${money(p.price)}</div></div>`).join("");
+ $("slider").innerHTML=l.map((p,i)=>`<div class="slide${i===0?" on":""}" onclick="detail('${safe(p.id)}')"><img src="${safe(p.image||fallback(p.id))}" onerror="this.onerror=null;this.src='https://loremflickr.com/600/600/product';"><div>${safe(p.name)} · ${money(p.price)}</div></div>`).join("");
  si=0;clearInterval(st);
  st=setInterval(()=>{
   const s=document.querySelectorAll(".slide");
