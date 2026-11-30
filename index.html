@@ -4,125 +4,141 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>সুজান অনলাইন শপ</title>
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#087f72">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f7f6;color:#172b28;font-family:Arial,"Noto Sans Bengali",sans-serif}
-header{background:#0f766e;color:white;padding:15px}
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-h1{font-size:23px;margin:0}
-button{border:0;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:bold}
-.btn{background:#0f766e;color:white}
-.white{background:white;color:#0f766e}
+body{margin:0;background:#f5f7f8;color:#1f2937;font-family:Arial,"Noto Sans Bengali",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px}
+button:disabled{opacity:.5}
+:root{--green:#087f72;--light:#e8f5f2;--dark:#134e4a}
+header{background:var(--green);color:#fff;padding:12px 15px}
+.head{max-width:1200px;margin:auto}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:20px;font-weight:bold}
+.authlabel{font-size:14px}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.nav button{background:#fff;color:var(--green);padding:9px 12px;font-weight:bold}
+main{max-width:1200px;margin:auto;padding:15px}
+.panel{background:white;padding:14px;border-radius:14px;margin-bottom:13px;box-shadow:0 2px 10px #00000006}
+.search{display:flex;gap:8px}
+.search input{flex:1}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5dfdd;border-radius:10px;background:#fff;margin:5px 0;outline-color:var(--green)}
+textarea{min-height:90px}
+.categories{display:flex;gap:8px;overflow:auto;padding:5px 0 10px}
+.categories button{white-space:nowrap;background:#e8f5f2;color:#087f72}
+.categories button.active{background:#087f72;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{background:#fff;border:1px solid #e8eded;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #00000008}
+.product img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#eee}
+.info{padding:10px}
+.info h3{margin:0 0 7px;font-size:15px;line-height:1.5}
+.price{font-size:19px;font-weight:bold;color:var(--green);margin:7px 0}
+.oldprice{font-size:12px;color:#888;text-decoration:line-through}
+.small{font-size:13px;color:#6b7280}
+.btn{background:var(--green);color:#fff;font-weight:bold}
+.lightbtn{background:#e8f5f2;color:var(--green);font-weight:bold}
 .red{background:#dc2626;color:white}
-.gray{background:#e5e7eb;color:#111}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5d2;border-radius:8px;margin:5px 0;font-size:15px}
-textarea{min-height:75px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-main{padding:14px;max-width:1200px;margin:auto}
-.panel{background:white;padding:15px;border-radius:12px;margin:12px 0;box-shadow:0 2px 8px #00000008}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.product{background:white;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb}
-.product img{width:100%;height:170px;object-fit:cover;background:#eee}
-.product .info{padding:10px}
-.product h3{font-size:16px;margin:5px 0}
-.price{font-weight:bold;color:#0f766e;font-size:18px}
-.small{font-size:13px;color:#666}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row>*{flex:1;min-width:120px}
+.gray{background:#e5e7eb;color:#333}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+.full{width:100%}
 .hidden{display:none!important}
-#message{position:sticky;top:0;z-index:100;background:#fff3cd;color:#614700;padding:12px;display:none}
-footer{text-align:center;padding:25px;color:#777}
-hr{border:0;border-top:1px solid #eee;margin:15px 0}
-table{width:100%;border-collapse:collapse;min-width:500px}
-td,th{padding:10px;border-bottom:1px solid #eee;text-align:left}
+.badge{background:#e8f5f2;color:var(--green);padding:5px 8px;border-radius:20px;font-size:12px}
+.actions{display:flex;gap:7px;margin-top:8px}
+.actions button{flex:1;padding:9px 4px;font-size:13px}
+.sectiontitle{font-size:20px;margin:5px 0 14px}
+#msg{display:none;background:#fff4ce;color:#654b00;padding:12px;text-align:center}
 .scroll{overflow:auto}
-.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#e6f5f2;color:#0f766e;font-size:12px}
-#authBox{max-width:450px}
-#checkoutBox{max-width:600px}
-#adminBox{overflow:hidden}
-@media(max-width:500px){
-h1{font-size:19px}
-main{padding:9px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.product img{height:145px}
-.product h3{font-size:14px}
-button{padding:9px 10px}
+table{border-collapse:collapse;width:100%;min-width:500px}
+th,td{border-bottom:1px solid #eee;padding:10px;text-align:left}
+footer{text-align:center;padding:20px;color:#777}
+#adminView .panel{overflow:hidden}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .brand{font-size:24px}
+}
+@media(min-width:950px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 </style>
 </head>
 <body>
 
 <header>
-<div class="top">
-<h1>🛍️ সুজান অনলাইন শপ</h1>
-<div id="authStatus">লোড হচ্ছে...</div>
+<div class="head">
+<div class="brandrow">
+<div class="brand">🛍️ সুজান অনলাইন শপ</div>
+<div id="authLabel" class="authlabel">অতিথি</div>
 </div>
-<nav>
-<button class="white" onclick="showProducts()">🏠 পণ্য</button>
-<button class="white" onclick="showCart()">🛒 কার্ট <span id="cartCount">0</span></button>
-<button class="white" onclick="showWishlist()">❤️ পছন্দ</button>
-<button class="white" onclick="showAuth()">🔐 লগইন</button>
-<button class="white" onclick="showAdmin()">⚙️ অ্যাডমিন</button>
-<button class="white" onclick="logout()">🚪 লগআউট</button>
-</nav>
+<div class="nav">
+<button onclick="home()">🏠 পণ্য</button>
+<button onclick="openCart()">🛒 কার্ট <span id="cartCount">0</span></button>
+<button onclick="openWish()">❤️ পছন্দ</button>
+<button onclick="openAuth()">🔐 লগইন</button>
+<button onclick="openAdmin()">⚙️ অ্যাডমিন</button>
+<button onclick="logout()">🚪</button>
+</div>
+</div>
 </header>
 
-<div id="message"></div>
+<div id="msg"></div>
 
 <main>
-<section id="productsView">
+
+<section id="homeView">
 <div class="panel">
-<input id="search" placeholder="🔍 পণ্যের নাম লিখে খুঁজুন..." oninput="renderProducts()">
+<div class="search">
+<input id="search" placeholder="🔍 পণ্যের নাম লিখে খুঁজুন..." oninput="render()">
+<button class="btn" onclick="render()">খুঁজুন</button>
+</div>
+<div id="categories" class="categories"></div>
 <div class="row">
-<select id="categoryFilter" onchange="renderProducts()">
-<option value="">সব ক্যাটাগরি</option>
-</select>
-<select id="sortFilter" onchange="renderProducts()">
+<select id="sort" onchange="render()">
 <option value="">সাধারণ তালিকা</option>
 <option value="low">দাম কম থেকে বেশি</option>
 <option value="high">দাম বেশি থেকে কম</option>
 </select>
 </div>
-<p id="productInfo" class="small"></p>
+<p id="count" class="small"></p>
 </div>
-<div id="productGrid" class="grid"></div>
+<div id="products" class="grid"></div>
 </section>
 
 <section id="cartView" class="hidden">
 <div class="panel">
-<h2>🛒 আপনার কার্ট</h2>
+<h2 class="sectiontitle">🛒 আপনার কার্ট</h2>
 <div id="cartContent"></div>
 </div>
 </section>
 
-<section id="wishlistView" class="hidden">
+<section id="wishView" class="hidden">
 <div class="panel">
-<h2>❤️ পছন্দের পণ্য</h2>
-<div id="wishlistContent" class="grid"></div>
+<h2 class="sectiontitle">❤️ পছন্দের পণ্য</h2>
+<div id="wishContent" class="grid"></div>
 </div>
 </section>
 
 <section id="authView" class="hidden">
-<div class="panel" id="authBox">
-<h2>🔐 লগইন / রেজিস্ট্রেশন</h2>
-<input id="authEmail" type="email" placeholder="আপনার ইমেইল">
-<input id="authPass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
+<div class="panel">
+<h2>🔐 লগইন / নতুন অ্যাকাউন্ট</h2>
+<input id="email" type="email" placeholder="ইমেইল">
+<input id="password" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
 <div class="row">
 <button class="btn" onclick="login()">লগইন</button>
-<button class="gray" onclick="signup()">নতুন অ্যাকাউন্ট</button>
+<button class="lightbtn" onclick="signup()">রেজিস্ট্রেশন</button>
 </div>
-<button class="gray" style="margin-top:10px" onclick="resetPassword()">পাসওয়ার্ড ভুলে গেছেন?</button>
+<button class="gray full" style="margin-top:8px" onclick="resetPass()">পাসওয়ার্ড ভুলে গেছেন?</button>
 </div>
 </section>
 
 <section id="checkoutView" class="hidden">
-<div class="panel" id="checkoutBox">
-<h2>📦 অর্ডার ফর্ম</h2>
-<p id="checkoutSummary"></p>
+<div class="panel">
+<h2>📦 অর্ডার করুন</h2>
+<div id="checkoutTotal"></div>
 <form id="orderForm">
-<input name="name" required placeholder="আপনার পূর্ণ নাম">
-<input name="phone" required placeholder="মোবাইল নম্বর" type="tel">
+<input name="name" required placeholder="আপনার নাম">
+<input name="phone" required type="tel" placeholder="মোবাইল নম্বর">
 <input name="email" type="email" placeholder="ইমেইল (ঐচ্ছিক)">
 <select name="division" required>
 <option value="">বিভাগ নির্বাচন</option>
@@ -132,620 +148,503 @@ button{padding:9px 10px}
 </select>
 <input name="district" required placeholder="জেলা">
 <input name="upazila" required placeholder="উপজেলা">
-<input name="village" required placeholder="গ্রাম / রাস্তা / বাড়ির ঠিকানা">
-<textarea name="note" placeholder="অর্ডার সম্পর্কে অতিরিক্ত তথ্য (ঐচ্ছিক)"></textarea>
-<button type="submit" class="btn" style="width:100%">অর্ডার নিশ্চিত করুন</button>
+<textarea name="address" required placeholder="গ্রাম, রাস্তা ও সম্পূর্ণ ঠিকানা"></textarea>
+<textarea name="note" placeholder="অতিরিক্ত তথ্য (ঐচ্ছিক)"></textarea>
+<button class="btn full" type="submit">অর্ডার নিশ্চিত করুন</button>
 </form>
-<button class="gray" style="margin-top:10px" onclick="showCart()">ফিরে যান</button>
+<button class="gray full" style="margin-top:10px" onclick="openCart()">ফিরে যান</button>
 </div>
 </section>
 
-<section id="adminView" class="hidden">
-<div class="panel" id="adminBox">
-<h2>⚙️ অ্যাডমিন প্যানেল</h2>
-<p id="adminMessage">অ্যাডমিন হিসেবে লগইন করুন।</p>
+<section id="detailView" class="hidden">
+<div id="detail" class="panel"></div>
+</section>
 
-<div id="adminTools" class="hidden">
+<section id="adminView" class="hidden">
 <div class="panel">
-<h3>📥 প্রাথমিক ২৪০টি পণ্য যোগ করুন</h3>
-<p class="small">ডেমো পণ্য একবার যোগ করা হলে পুনরায় যোগ করলে একই ID-এর পণ্য আপডেট হবে।</p>
-<button class="btn" onclick="importDemo()">২৪০টি পণ্য Firebase-এ যোগ করুন</button>
-<div id="importStatus"></div>
+<h2>⚙️ অ্যাডমিন প্যানেল</h2>
+<div id="adminStatus"></div>
+<div id="adminTools" class="hidden">
+
+<div class="panel">
+<h3>📦 ডেমো পণ্য</h3>
+<p class="small">২৪০টি নমুনা পণ্য Firestore-এ যোগ করা যাবে।</p>
+<button class="btn full" onclick="seedProducts()">২৪০টি পণ্য যোগ করুন</button>
+<div id="seedStatus"></div>
 </div>
 
 <div class="panel">
 <h3>➕ পণ্য যোগ / সম্পাদনা</h3>
 <form id="productForm">
-<input name="id" placeholder="পণ্যের ID (সম্পাদনা করতে)">
+<input name="id" placeholder="ID (সম্পাদনার জন্য)">
 <input name="name" required placeholder="পণ্যের নাম">
 <input name="category" required placeholder="ক্যাটাগরি">
-<input name="price" required type="number" min="0" placeholder="দাম">
+<input name="price" type="number" min="0" required placeholder="দাম">
 <input name="image" placeholder="ছবির URL">
-<textarea name="description" placeholder="পণ্যের বিবরণ"></textarea>
-<div class="row">
-<button class="btn" type="submit">পণ্য সংরক্ষণ</button>
-<button class="gray" type="button" onclick="clearProductForm()">ফর্ম পরিষ্কার</button>
-</div>
+<textarea name="description" placeholder="বিবরণ"></textarea>
+<button class="btn full" type="submit">সংরক্ষণ করুন</button>
+<button class="gray full" type="button" onclick="clearPF()" style="margin-top:8px">ফর্ম পরিষ্কার</button>
 </form>
 </div>
 
 <div class="panel">
 <h3>📊 বিক্রির রিপোর্ট</h3>
-<div id="salesReport"></div>
+<div id="report"></div>
 </div>
 
 <div class="panel">
-<h3>📦 অর্ডারসমূহ</h3>
+<h3>📋 অর্ডার</h3>
 <div id="orders"></div>
 </div>
 
 <div class="panel">
-<h3>📝 পণ্য ব্যবস্থাপনা</h3>
-<input id="adminProductSearch" placeholder="পণ্য খুঁজুন..." oninput="renderAdminProducts()">
+<h3>🛍️ পণ্য ব্যবস্থাপনা</h3>
+<input id="adminSearch" placeholder="পণ্য খুঁজুন" oninput="renderAdminProducts()">
 <div id="adminProducts"></div>
 </div>
 </div>
 </div>
 </section>
 
-<section id="detailView" class="hidden">
-<div class="panel" id="detailContent"></div>
-</section>
 </main>
 
-<footer>© 2026 সুজান অনলাইন শপ | নিরাপদ অনলাইন অর্ডার</footer>
+<footer>সুজান অনলাইন শপ · অনলাইন কেনাকাটা</footer>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
  getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
  signOut,onAuthStateChanged,sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
- getFirestore,collection,doc,getDoc,getDocs,setDoc,addDoc,
- updateDoc,deleteDoc,query,orderBy,writeBatch
+ getFirestore,collection,doc,getDocs,setDoc,addDoc,updateDoc,
+ deleteDoc,writeBatch
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/* Firebase Configuration */
-const firebaseConfig={
+const cfg={
  apiKey:"AIzaSyAjMvR1-h8bBBcvkyf5qBXS2ps7XHp8hPw",
  authDomain:"online-shop-c6f0c.firebaseapp.com",
  projectId:"online-shop-c6f0c",
  storageBucket:"online-shop-c6f0c.firebasestorage.app",
  messagingSenderId:"567207269440",
- appId:"1:567207269440:web:31ce681586d8c4b8eb3ba5",
+ appId:"1:31ce681586d8c4b8eb3ba5",
  measurementId:"G-T3NNV5Q567"
 };
+cfg.appId="1:31ce681586d8c4b8eb3ba5";
 
-const ADMIN_EMAIL="sujanmia90000@gmail.com";
-
-const app=initializeApp(firebaseConfig);
+const ADMIN="sujanmia90000@gmail.com";
+const app=initializeApp(cfg);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
-let user=null;
-let products=[];
-let orders=[];
-let reviews=[];
+let user=null,products=[],orders=[];
 let cart=JSON.parse(localStorage.getItem("shop_cart")||"[]");
-let wishlist=JSON.parse(localStorage.getItem("shop_wishlist")||"[]");
+let wishlist=JSON.parse(localStorage.getItem("shop_wish")||"[]");
+let activeCategory="";
 
 const $=id=>document.getElementById(id);
-const isAdmin=()=>user && user.email===ADMIN_EMAIL;
+const admin=()=>user&&user.email===ADMIN;
+const money=n=>"৳"+Number(n||0).toLocaleString("bn-BD");
 
-function message(txt){
- $("message").textContent=txt;
- $("message").style.display="block";
+function notice(t){
+ $("msg").textContent=t;
+ $("msg").style.display="block";
+ setTimeout(()=>{$("msg").style.display="none"},5000);
  window.scrollTo(0,0);
- setTimeout(()=>{$("message").style.display="none"},6000);
 }
 
-function escapeHTML(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
-function money(n){
- return "৳"+Number(n||0).toLocaleString("bn-BD");
+function safe(t){
+ return String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
 function saveCart(){
  localStorage.setItem("shop_cart",JSON.stringify(cart));
- $("cartCount").textContent=cart.reduce((a,b)=>a+b.qty,0);
+ $("cartCount").textContent=cart.reduce((a,p)=>a+p.qty,0);
 }
 
-function saveWishlist(){
- localStorage.setItem("shop_wishlist",JSON.stringify(wishlist));
+function saveWish(){
+ localStorage.setItem("shop_wish",JSON.stringify(wishlist));
 }
 
-function hideViews(){
- ["productsView","cartView","wishlistView","authView",
- "checkoutView","adminView","detailView"].forEach(x=>$(x).classList.add("hidden"));
+function hide(){
+ ["homeView","cartView","wishView","authView","checkoutView","detailView","adminView"].forEach(x=>$(x).classList.add("hidden"));
 }
 
-function showProducts(){
- hideViews();
- $("productsView").classList.remove("hidden");
- renderProducts();
+function home(){
+ hide();$("homeView").classList.remove("hidden");render();window.scrollTo(0,0);
+}
+function openCart(){
+ hide();$("cartView").classList.remove("hidden");renderCart();window.scrollTo(0,0);
+}
+function openWish(){
+ hide();$("wishView").classList.remove("hidden");renderWish();window.scrollTo(0,0);
+}
+function openAuth(){
+ hide();$("authView").classList.remove("hidden");window.scrollTo(0,0);
+}
+function openAdmin(){
+ hide();$("adminView").classList.remove("hidden");
+ $("adminTools").classList.toggle("hidden",!admin());
+ $("adminStatus").textContent=admin()?"অ্যাডমিন হিসেবে লগইন আছেন":"অ্যাডমিন ইমেইল দিয়ে লগইন করুন";
+ if(admin())loadAdmin();
  window.scrollTo(0,0);
 }
 
-function showCart(){
- hideViews();
- $("cartView").classList.remove("hidden");
- renderCart();
- window.scrollTo(0,0);
-}
+window.home=home;
+window.openCart=openCart;
+window.openWish=openWish;
+window.openAuth=openAuth;
+window.openAdmin=openAdmin;
 
-function showWishlist(){
- hideViews();
- $("wishlistView").classList.remove("hidden");
- renderWishlist();
- window.scrollTo(0,0);
+function renderCategories(){
+ const cats=["সব পণ্য",...new Set(products.map(p=>p.category).filter(Boolean))];
+ $("categories").innerHTML=cats.map(c=>`
+ <button class="${(activeCategory===c||(activeCategory===""&&c==="সব পণ্য"))?"active":""}" onclick="chooseCat('${safe(c)}')">${safe(c)}</button>`).join("");
 }
-
-function showAuth(){
- hideViews();
- $("authView").classList.remove("hidden");
- window.scrollTo(0,0);
-}
-
-function showAdmin(){
- hideViews();
- $("adminView").classList.remove("hidden");
- $("adminTools").classList.toggle("hidden",!isAdmin());
- $("adminMessage").textContent=isAdmin()?"অ্যাডমিন হিসেবে লগইন করা আছে।":"অ্যাডমিন প্যানেল দেখতে অ্যাডমিন ইমেইল দিয়ে লগইন করুন।";
- if(isAdmin()) loadAdmin();
- window.scrollTo(0,0);
-}
-
-function showCheckout(){
- if(!user){
- message("অর্ডার করতে আগে লগইন করুন।");
- showAuth();
- return;
- }
- if(!cart.length){
- message("আপনার কার্ট খালি।");
- showCart();
- return;
- }
- hideViews();
- $("checkoutView").classList.remove("hidden");
- $("checkoutSummary").textContent="মোট পণ্য: "+cart.reduce((a,b)=>a+b.qty,0)+" | মোট মূল্য: "+money(cart.reduce((a,b)=>a+b.qty*b.price,0));
- window.scrollTo(0,0);
-}
-
-function showDetail(id){
- const p=products.find(x=>x.id===id);
- if(!p)return;
- hideViews();
- $("detailView").classList.remove("hidden");
- $("detailContent").innerHTML=`
- <button class="gray" onclick="showProducts()">← পণ্য তালিকা</button>
- <div style="max-width:650px;margin:auto">
- <img src="${escapeHTML(p.image||"https://picsum.photos/seed/shop/600/400")}" style="width:100%;max-height:400px;object-fit:contain" onerror="this.src='https://picsum.photos/seed/shop/600/400'">
- <h2>${escapeHTML(p.name)}</h2>
- <div class="price">${money(p.price)}</div>
- <p>${escapeHTML(p.description||"")}</p>
- <p>ক্যাটাগরি: ${escapeHTML(p.category||"অন্যান্য")}</p>
- <button class="btn" onclick="addCart('${p.id}')">🛒 কার্টে যোগ করুন</button>
- <button class="gray" onclick="toggleWish('${p.id}')">❤️ পছন্দ</button>
- <button class="gray" onclick="shareProduct('${p.id}')">🔗 শেয়ার</button>
- <hr>
- <h3>⭐ রিভিউ</h3>
- <div id="detailReviews"></div>
- ${user?`<div class="panel">
- <select id="reviewRating"><option value="5">⭐⭐⭐⭐⭐ 5</option><option value="4">⭐⭐⭐⭐ 4</option><option value="3">⭐⭐⭐ 3</option><option value="2">⭐⭐ 2</option><option value="1">⭐ 1</option></select>
- <textarea id="reviewText" placeholder="আপনার মতামত"></textarea>
- <button class="btn" onclick="submitReview('${p.id}')">রিভিউ দিন</button>
- </div>`:`<p>রিভিউ দিতে লগইন করুন।</p>`}
- </div>`;
- loadReviews(id);
-}
-
-async function loadReviews(id){
- try{
- const snap=await getDocs(collection(db,"reviews"));
- reviews=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.productId===id);
- const target=$("detailReviews");
- if(target)target.innerHTML=reviews.map(r=>`<div class="panel"><b>${escapeHTML(r.email||"Customer")}</b> <span class="tag">${r.rating||0} ⭐</span><p>${escapeHTML(r.text||"")}</p></div>`).join("")||"কোনো রিভিউ নেই।";
- }catch(e){console.error(e)}
-}
-
-window.submitReview=async id=>{
- if(!user){showAuth();return}
- try{
- const rating=Number($("reviewRating").value);
- const text=$("reviewText").value.trim();
- await addDoc(collection(db,"reviews"),{
- productId:id,uid:user.uid,email:user.email,rating,text,createdAt:Date.now()
- });
- message("রিভিউ জমা হয়েছে।");
- showDetail(id);
- }catch(e){message("রিভিউ জমা হয়নি: "+e.message)}
+window.chooseCat=c=>{
+ activeCategory=c==="সব পণ্য"?"":c;
+ renderCategories();render();
 };
 
-function renderProducts(){
- const search=$("search").value.toLowerCase();
- const category=$("categoryFilter").value;
- let list=products.filter(p=>(p.name||"").toLowerCase().includes(search)||(p.category||"").toLowerCase().includes(search));
- if(category)list=list.filter(p=>p.category===category);
- const sort=$("sortFilter").value;
- if(sort==="low")list.sort((a,b)=>a.price-b.price);
- if(sort==="high")list.sort((a,b)=>b.price-a.price);
- $("productInfo").textContent="মোট "+list.length+"টি পণ্য";
- $("productGrid").innerHTML=list.map(p=>`
- <div class="product">
- <img src="${escapeHTML(p.image||"https://picsum.photos/seed/"+encodeURIComponent(p.id)+"/400/300")}" loading="lazy" onerror="this.src='https://picsum.photos/seed/default/400/300'">
+function render(){
+ const q=$("search").value.trim().toLowerCase();
+ let list=products.filter(p=>(p.name||"").toLowerCase().includes(q)||(p.category||"").toLowerCase().includes(q));
+ if(activeCategory)list=list.filter(p=>p.category===activeCategory);
+ if($("sort").value==="low")list.sort((a,b)=>a.price-b.price);
+ if($("sort").value==="high")list.sort((a,b)=>b.price-a.price);
+ $("count").textContent=list.length+"টি পণ্য";
+ $("products").innerHTML=list.map(p=>`
+ <article class="product">
+ <img loading="lazy" src="${safe(p.image||fallback(p.id))}" onerror="this.src='${fallback(p.id)}'">
  <div class="info">
- <h3>${escapeHTML(p.name)}</h3>
+ <h3>${safe(p.name)}</h3>
  <div class="price">${money(p.price)}</div>
- <div class="small">${escapeHTML(p.category||"")}</div>
- <div style="margin-top:8px" class="row">
- <button class="btn" onclick="addCart('${p.id}')">🛒</button>
- <button class="gray" onclick="toggleWish('${p.id}')">❤️</button>
+ <div class="small">${safe(p.category||"")}</div>
+ <div class="actions">
+ <button class="btn" onclick="addCart('${safe(p.id)}')">🛒 কার্ট</button>
+ <button class="lightbtn" onclick="wishToggle('${safe(p.id)}')">❤️</button>
  </div>
- <div style="margin-top:8px" class="row">
- <button class="gray" onclick="showDetail('${p.id}')">বিস্তারিত</button>
- <button class="gray" onclick="shareProduct('${p.id}')">🔗</button>
+ <div class="actions">
+ <button class="lightbtn" onclick="detail('${safe(p.id)}')">বিস্তারিত</button>
+ <button class="lightbtn" onclick="share('${safe(p.id)}')">🔗 শেয়ার</button>
  </div>
  </div>
- </div>`).join("")||"<div class='panel'>কোনো পণ্য পাওয়া যায়নি।</div>";
+ </article>`).join("")||"<div class='panel'>পণ্য পাওয়া যায়নি।</div>";
+ renderCategories();
 }
 
-function updateCategories(){
- const cats=[...new Set(products.map(p=>p.category).filter(Boolean))];
- $("categoryFilter").innerHTML="<option value=''>সব ক্যাটাগরি</option>"+cats.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+function fallback(id){
+ return "https://picsum.photos/seed/"+encodeURIComponent(id||"shop")+"/500/500";
 }
 
 window.addCart=id=>{
  const p=products.find(x=>x.id===id);
  if(!p)return;
- const item=cart.find(x=>x.id===id);
- if(item)item.qty++;
- else cart.push({id:p.id,name:p.name,price:p.price,image:p.image,qty:1});
- saveCart();
- message("কার্টে যোগ হয়েছে!");
+ const c=cart.find(x=>x.id===id);
+ if(c)c.qty++;
+ else cart.push({id:p.id,name:p.name,price:Number(p.price),image:p.image,qty:1});
+ saveCart();notice("কার্টে পণ্য যোগ হয়েছে");
 };
 
 window.changeQty=(id,n)=>{
- const item=cart.find(x=>x.id===id);
- if(!item)return;
- item.qty+=n;
- if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
- saveCart();
- renderCart();
+ const c=cart.find(x=>x.id===id);
+ if(!c)return;
+ c.qty+=n;
+ if(c.qty<=0)cart=cart.filter(x=>x.id!==id);
+ saveCart();renderCart();
 };
 
 window.removeCart=id=>{
- cart=cart.filter(x=>x.id!==id);
- saveCart();
- renderCart();
+ cart=cart.filter(x=>x.id!==id);saveCart();renderCart();
 };
 
 function renderCart(){
- const total=cart.reduce((a,b)=>a+b.qty*b.price,0);
+ const total=cart.reduce((a,p)=>a+p.qty*p.price,0);
  $("cartContent").innerHTML=cart.length?`
- <div class="scroll"><table><thead><tr><th>পণ্য</th><th>দাম</th><th>পরিমাণ</th><th>মোট</th><th></th></tr></thead>
- <tbody>${cart.map(p=>`<tr>
- <td>${escapeHTML(p.name)}</td><td>${money(p.price)}</td>
- <td><button onclick="changeQty('${p.id}',-1)">−</button> ${p.qty} <button onclick="changeQty('${p.id}',1)">+</button></td>
- <td>${money(p.price*p.qty)}</td><td><button class="red" onclick="removeCart('${p.id}')">X</button></td>
- </tr>`).join("")}</tbody></table></div>
- <h3>সর্বমোট: ${money(total)}</h3>
- <button class="btn" onclick="showCheckout()">অর্ডার করুন</button>
- <button class="gray" onclick="showProducts()">আরও কেনাকাটা</button>
- <button class="red" onclick="clearCart()">কার্ট খালি করুন</button>`:"আপনার কার্ট খালি।";
+ <div class="scroll"><table>
+ <thead><tr><th>পণ্য</th><th>দাম</th><th>পরিমাণ</th><th>মোট</th></tr></thead>
+ <tbody>${cart.map(p=>`<tr><td>${safe(p.name)}</td><td>${money(p.price)}</td>
+ <td><button onclick="changeQty('${safe(p.id)}',-1)">−</button> ${p.qty} <button onclick="changeQty('${safe(p.id)}',1)">+</button></td>
+ <td>${money(p.qty*p.price)}</td><td><button class="red" onclick="removeCart('${safe(p.id)}')">X</button></td></tr>`).join("")}</tbody>
+ </table></div><h3>মোট: ${money(total)}</h3>
+ <button class="btn full" onclick="checkout()">অর্ডার করুন</button>
+ <button class="gray full" style="margin-top:8px" onclick="home()">আরও পণ্য দেখুন</button>
+ <button class="red full" style="margin-top:8px" onclick="clearCart()">কার্ট খালি করুন</button>`:"কার্ট খালি";
 }
+window.clearCart=()=>{cart=[];saveCart();renderCart();};
 
-window.clearCart=()=>{
- cart=[];
- saveCart();
- renderCart();
-};
-
-window.toggleWish=id=>{
+window.wishToggle=id=>{
  if(wishlist.includes(id))wishlist=wishlist.filter(x=>x!==id);
  else wishlist.push(id);
- saveWishlist();
- renderWishlist();
- message("পছন্দের তালিকা আপডেট হয়েছে।");
+ saveWish();renderWish();notice("পছন্দের তালিকা পরিবর্তন হয়েছে");
 };
 
-function renderWishlist(){
+function renderWish(){
  const list=products.filter(p=>wishlist.includes(p.id));
- $("wishlistContent").innerHTML=list.map(p=>`
- <div class="product"><img src="${escapeHTML(p.image||"https://picsum.photos/seed/"+p.id+"/400/300")}" onerror="this.src='https://picsum.photos/seed/default/400/300'">
- <div class="info"><h3>${escapeHTML(p.name)}</h3><div class="price">${money(p.price)}</div>
- <button class="btn" onclick="addCart('${p.id}')">কার্টে</button>
- <button class="gray" onclick="toggleWish('${p.id}')">সরান</button>
- <button class="gray" onclick="showDetail('${p.id}')">বিস্তারিত</button></div></div>`).join("")||"পছন্দের তালিকা খালি।";
+ $("wishContent").innerHTML=list.map(p=>`
+ <article class="product"><img src="${safe(p.image||fallback(p.id))}" onerror="this.src='${fallback(p.id)}'">
+ <div class="info"><h3>${safe(p.name)}</h3><div class="price">${money(p.price)}</div>
+ <button class="btn full" onclick="addCart('${safe(p.id)}')">কার্টে যোগ</button>
+ <button class="gray full" style="margin-top:8px" onclick="wishToggle('${safe(p.id)}')">পছন্দ থেকে সরান</button>
+ </div></article>`).join("")||"পছন্দের তালিকা খালি";
 }
 
-window.shareProduct=async id=>{
+window.share=async id=>{
  const p=products.find(x=>x.id===id);
  if(!p)return;
- const link=location.origin+location.pathname+"?product="+encodeURIComponent(id);
+ const url=location.origin+location.pathname+"?product="+encodeURIComponent(id);
  try{
- if(navigator.share)await navigator.share({title:p.name,text:p.name+" - "+money(p.price),url:link});
- else {await navigator.clipboard.writeText(link);message("পণ্যের লিংক কপি হয়েছে!")}
+ if(navigator.share)await navigator.share({title:p.name,text:p.name,url});
+ else {await navigator.clipboard.writeText(url);notice("লিংক কপি হয়েছে");}
  }catch(e){
- try{await navigator.clipboard.writeText(link);message("লিংক কপি হয়েছে!")}catch(x){message("লিংক: "+link)}
+ try{await navigator.clipboard.writeText(url);notice("লিংক কপি হয়েছে");}
+ catch(x){notice(url);}
  }
+};
+
+window.detail=id=>{
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+ hide();$("detailView").classList.remove("hidden");
+ $("detail").innerHTML=`
+ <button class="gray" onclick="home()">← ফিরে যান</button>
+ <div style="max-width:600px;margin:auto">
+ <img src="${safe(p.image||fallback(p.id))}" style="width:100%;max-height:450px;object-fit:contain" onerror="this.src='${fallback(p.id)}'">
+ <h2>${safe(p.name)}</h2><div class="price">${money(p.price)}</div>
+ <p>${safe(p.description||"")}</p>
+ <p class="small">${safe(p.category||"")}</p>
+ <div class="row"><button class="btn" onclick="addCart('${safe(p.id)}')">🛒 কার্টে যোগ</button><button class="lightbtn" onclick="wishToggle('${safe(p.id)}')">❤️ পছন্দ</button></div>
+ <button class="lightbtn full" style="margin-top:8px" onclick="share('${safe(p.id)}')">🔗 শেয়ার</button>
+ <hr><h3>⭐ রিভিউ</h3><div id="reviews"></div>
+ ${user?`<select id="rating"><option value="5">5 ⭐</option><option value="4">4 ⭐</option><option value="3">3 ⭐</option><option value="2">2 ⭐</option><option value="1">1 ⭐</option></select><textarea id="reviewText" placeholder="রিভিউ লিখুন"></textarea><button class="btn full" onclick="review('${safe(p.id)}')">রিভিউ জমা</button>`:""}
+ </div>`;
+ loadReviews(id);
+};
+window.detail=detail;
+
+async function loadReviews(id){
+ try{
+ const s=await getDocs(collection(db,"reviews"));
+ const r=s.docs.map(d=>d.data()).filter(x=>x.productId===id);
+ $("reviews").innerHTML=r.map(x=>`<div class="panel"><b>${safe(x.email||"ক্রেতা")}</b> ${x.rating} ⭐<p>${safe(x.text||"")}</p></div>`).join("")||"কোনো রিভিউ নেই";
+ }catch(e){console.log(e)}
+}
+
+window.review=async id=>{
+ if(!user)return;
+ try{
+ await addDoc(collection(db,"reviews"),{
+ uid:user.uid,email:user.email,productId:id,rating:Number($("rating").value),
+ text:$("reviewText").value,createdAt:Date.now()
+ });
+ notice("রিভিউ জমা হয়েছে");detail(id);
+ }catch(e){notice(e.message)}
+};
+
+window.checkout=()=>{
+ if(!user){notice("অর্ডার করতে লগইন করুন");openAuth();return}
+ if(!cart.length){notice("কার্ট খালি");openCart();return}
+ hide();$("checkoutView").classList.remove("hidden");
+ $("checkoutTotal").innerHTML="<h3>মোট: "+money(cart.reduce((a,p)=>a+p.qty*p.price,0))+"</h3>";
 };
 
 window.login=async()=>{
  try{
- const email=$("authEmail").value.trim();
- const pass=$("authPass").value;
- if(!email||!pass){message("ইমেইল ও পাসওয়ার্ড দিন।");return}
- await signInWithEmailAndPassword(auth,email,pass);
- message("লগইন সফল!");
- showProducts();
- }catch(e){message("লগইন সমস্যা: "+e.message)}
+ const e=$("email").value.trim(),p=$("password").value;
+ if(!e||!p){notice("ইমেইল ও পাসওয়ার্ড দিন");return}
+ await signInWithEmailAndPassword(auth,e,p);
+ notice("লগইন সফল");home();
+ }catch(e){notice("লগইন: "+e.message)}
 };
 
 window.signup=async()=>{
  try{
- const email=$("authEmail").value.trim();
- const pass=$("authPass").value;
- if(!email||!pass){message("ইমেইল ও পাসওয়ার্ড দিন।");return}
- if(pass.length<6){message("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");return}
- await createUserWithEmailAndPassword(auth,email,pass);
- message("অ্যাকাউন্ট তৈরি হয়েছে!");
- showProducts();
- }catch(e){message("রেজিস্ট্রেশন সমস্যা: "+e.message)}
+ const e=$("email").value.trim(),p=$("password").value;
+ if(!e||!p){notice("ইমেইল ও পাসওয়ার্ড দিন");return}
+ if(p.length<6){notice("পাসওয়ার্ড ৬ অক্ষর বা বেশি হতে হবে");return}
+ await createUserWithEmailAndPassword(auth,e,p);
+ notice("অ্যাকাউন্ট তৈরি হয়েছে");home();
+ }catch(e){notice("রেজিস্ট্রেশন: "+e.message)}
 };
 
-window.resetPassword=async()=>{
+window.resetPass=async()=>{
  try{
- const email=$("authEmail").value.trim();
- if(!email){message("আগে ইমেইল লিখুন।");return}
- await sendPasswordResetEmail(auth,email);
- message("পাসওয়ার্ড পরিবর্তনের ইমেইল পাঠানো হয়েছে।");
- }catch(e){message("সমস্যা: "+e.message)}
+ const e=$("email").value.trim();
+ if(!e){notice("ইমেইল লিখুন");return}
+ await sendPasswordResetEmail(auth,e);
+ notice("পাসওয়ার্ড রিসেট ইমেইল পাঠানো হয়েছে");
+ }catch(e){notice(e.message)}
 };
 
 window.logout=async()=>{
- try{await signOut(auth);message("লগআউট হয়েছে");showProducts()}
- catch(e){message(e.message)}
+ try{await signOut(auth);notice("লগআউট");home()}
+ catch(e){notice(e.message)}
 };
 
-async function loadProducts(){
+$("orderForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!user){notice("লগইন করুন");return}
+ if(!cart.length){notice("কার্ট খালি");return}
  try{
- const snap=await getDocs(collection(db,"products"));
- products=snap.docs.map(d=>({id:d.id,...d.data()}));
- products.sort((a,b)=>(a.name||"").localeCompare(b.name||""));
- updateCategories();
- renderProducts();
- }catch(e){
- console.error(e);
- message("পণ্য লোড করতে সমস্যা: "+e.message);
- }
-}
-
-window.clearProductForm=()=>{
- $("productForm").reset();
- $("productForm").elements.id.value="";
-};
+ const f=e.target,fd=new FormData(f);
+ const total=cart.reduce((a,p)=>a+p.qty*p.price,0);
+ const order={
+ uid:user.uid,email:user.email||"",
+ name:String(fd.get("name")).trim(),phone:String(fd.get("phone")).trim(),
+ division:String(fd.get("division")),district:String(fd.get("district")).trim(),
+ upazila:String(fd.get("upazila")).trim(),address:String(fd.get("address")).trim(),
+ note:String(fd.get("note")||""),
+ items:cart.map(p=>({id:p.id,name:p.name,price:Number(p.price),qty:p.qty})),
+ total,status:"Pending",createdAt:Date.now()
+ };
+ await addDoc(collection(db,"orders"),order);
+ cart=[];saveCart();f.reset();
+ notice("অর্ডার সফলভাবে জমা হয়েছে");home();
+ }catch(e){notice("অর্ডার সমস্যা: "+e.message)}
+});
 
 $("productForm").addEventListener("submit",async e=>{
  e.preventDefault();
- if(!isAdmin()){message("অ্যাডমিন অনুমতি নেই।");return}
+ if(!admin())return;
  try{
- const f=e.target;
- const id=f.elements.id.value.trim()||("p_"+Date.now());
+ const f=e.target,id=f.elements.id.value.trim()||"p_"+Date.now();
  const data={
- name:f.elements.name.value.trim(),
- category:f.elements.category.value.trim(),
- price:Number(f.elements.price.value),
- image:f.elements.image.value.trim(),
- description:f.elements.description.value.trim(),
- updatedAt:Date.now()
+ name:f.elements.name.value.trim(),category:f.elements.category.value.trim(),
+ price:Number(f.elements.price.value),image:f.elements.image.value.trim(),
+ description:f.elements.description.value.trim(),updatedAt:Date.now()
  };
- if(!data.name||!data.category||data.price<0)throw Error("পণ্যের তথ্য সঠিক নয়।");
  await setDoc(doc(db,"products",id),data,{merge:true});
- message("পণ্য সংরক্ষণ হয়েছে!");
- f.reset();
- await loadProducts();
- loadAdmin();
- }catch(e){message("পণ্য সংরক্ষণ সমস্যা: "+e.message)}
+ notice("পণ্য সংরক্ষণ হয়েছে");f.reset();await loadProducts();loadAdmin();
+ }catch(e){notice("পণ্য: "+e.message)}
 });
 
-window.editProduct=id=>{
+window.clearPF=()=>{$("productForm").reset();};
+
+window.editP=id=>{
  const p=products.find(x=>x.id===id);
  if(!p)return;
  const f=$("productForm");
- f.elements.id.value=p.id;
- f.elements.name.value=p.name||"";
- f.elements.category.value=p.category||"";
- f.elements.price.value=p.price||0;
- f.elements.image.value=p.image||"";
- f.elements.description.value=p.description||"";
+ f.elements.id.value=p.id;f.elements.name.value=p.name;
+ f.elements.category.value=p.category;f.elements.price.value=p.price;
+ f.elements.image.value=p.image||"";f.elements.description.value=p.description||"";
  window.scrollTo(0,0);
 };
 
-window.deleteProduct=async id=>{
- if(!isAdmin())return;
- if(!confirm("এই পণ্য মুছে ফেলবেন?"))return;
- try{
- await deleteDoc(doc(db,"products",id));
- message("পণ্য মুছে ফেলা হয়েছে।");
- await loadProducts();
- loadAdmin();
- }catch(e){message("মুছতে সমস্যা: "+e.message)}
+window.deleteP=async id=>{
+ if(!admin()||!confirm("পণ্য মুছবেন?"))return;
+ try{await deleteDoc(doc(db,"products",id));notice("মুছে ফেলা হয়েছে");await loadProducts();loadAdmin();}
+ catch(e){notice(e.message)}
 };
 
-function renderAdminProducts(){
- const q=($("adminProductSearch").value||"").toLowerCase();
+window.renderAdminProducts=()=>{
+ const q=$("adminSearch").value.toLowerCase();
  const list=products.filter(p=>(p.name||"").toLowerCase().includes(q));
- $("adminProducts").innerHTML=list.slice(0,150).map(p=>`
- <div class="panel">
- <b>${escapeHTML(p.name)}</b> — ${money(p.price)}
- <div class="small">${escapeHTML(p.category||"")}</div>
- <button class="gray" onclick="editProduct('${p.id}')">সম্পাদনা</button>
- <button class="red" onclick="deleteProduct('${p.id}')">মুছুন</button>
- </div>`).join("")||"পণ্য নেই";
-}
-
-window.renderAdminProducts=renderAdminProducts;
+ $("adminProducts").innerHTML=list.slice(0,100).map(p=>`
+ <div class="panel"><b>${safe(p.name)}</b> ${money(p.price)}
+ <div class="actions"><button class="lightbtn" onclick="editP('${safe(p.id)}')">সম্পাদনা</button><button class="red" onclick="deleteP('${safe(p.id)}')">মুছুন</button></div>
+ </div>`).join("");
+};
 
 async function loadAdmin(){
- if(!isAdmin())return;
+ if(!admin())return;
  try{
- const snap=await getDocs(collection(db,"orders"));
- orders=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
- renderOrders();
- renderReport();
- renderAdminProducts();
- }catch(e){message("অ্যাডমিন তথ্য লোড সমস্যা: "+e.message)}
+ const s=await getDocs(collection(db,"orders"));
+ orders=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+ renderOrders();report();renderAdminProducts();
+ }catch(e){notice("অ্যাডমিন লোড: "+e.message)}
 }
 
 function renderOrders(){
  $("orders").innerHTML=orders.map(o=>`
  <div class="panel">
- <b>অর্ডার: ${escapeHTML(o.id)}</b>
- <p>নাম: ${escapeHTML(o.name||"")}</p>
- <p>ফোন: ${escapeHTML(o.phone||"")}</p>
- <p>ঠিকানা: ${escapeHTML([o.division,o.district,o.upazila,o.village].filter(Boolean).join(", "))}</p>
- <p>মোট: ${money(o.total)}</p>
- <p>স্ট্যাটাস: <span class="tag">${escapeHTML(o.status||"Pending")}</span></p>
- <div class="scroll"><table><tbody>${(o.items||[]).map(i=>`<tr><td>${escapeHTML(i.name)}</td><td>${i.qty}</td><td>${money(i.price*i.qty)}</td></tr>`).join("")}</tbody></table></div>
- <select id="status_${o.id}">
- <option ${o.status==="Pending"?"selected":""}>Pending</option>
- <option ${o.status==="Confirmed"?"selected":""}>Confirmed</option>
- <option ${o.status==="Processing"?"selected":""}>Processing</option>
- <option ${o.status==="Shipped"?"selected":""}>Shipped</option>
- <option ${o.status==="Delivered"?"selected":""}>Delivered</option>
- <option ${o.status==="Cancelled"?"selected":""}>Cancelled</option>
- </select>
- <button class="btn" onclick="changeOrderStatus('${o.id}')">স্ট্যাটাস পরিবর্তন</button>
- </div>`).join("")||"কোনো অর্ডার নেই";
+ <b>অর্ডার ${safe(o.id)}</b><p>${safe(o.name||"")} · ${safe(o.phone||"")}</p>
+ <p>${safe([o.division,o.district,o.upazila,o.address].filter(Boolean).join(", "))}</p>
+ <p>মোট: ${money(o.total)}</p><p>স্ট্যাটাস: ${safe(o.status)}</p>
+ <div class="scroll"><table><tbody>${(o.items||[]).map(i=>`<tr><td>${safe(i.name)}</td><td>${i.qty}</td><td>${money(i.price*i.qty)}</td></tr>`).join("")}</tbody></table></div>
+ <select id="st_${safe(o.id)}"><option>Pending</option><option>Confirmed</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select>
+ <button class="btn full" onclick="setStatus('${safe(o.id)}')">স্ট্যাটাস সংরক্ষণ</button>
+ </div>`).join("")||"অর্ডার নেই";
+ orders.forEach(o=>{const s=$("st_"+o.id);if(s)s.value=o.status||"Pending"});
 }
 
-window.changeOrderStatus=async id=>{
- if(!isAdmin())return;
- try{
- const status=$("status_"+id).value;
- await updateDoc(doc(db,"orders",id),{status,updatedAt:Date.now()});
- message("অর্ডারের স্ট্যাটাস পরিবর্তিত হয়েছে।");
- loadAdmin();
- }catch(e){message("স্ট্যাটাস পরিবর্তন সমস্যা: "+e.message)}
+window.setStatus=async id=>{
+ if(!admin())return;
+ try{await updateDoc(doc(db,"orders",id),{status:$("st_"+id).value,updatedAt:Date.now()});notice("স্ট্যাটাস আপডেট");loadAdmin();}
+ catch(e){notice(e.message)}
 };
 
-function renderReport(){
- const delivered=orders.filter(o=>o.status==="Delivered");
- const total=delivered.reduce((a,b)=>a+(b.total||0),0);
- $("salesReport").innerHTML=`
+function report(){
+ const delivered=orders.filter(x=>x.status==="Delivered");
+ $("report").innerHTML=`
  <div class="panel">মোট অর্ডার: <b>${orders.length}</b></div>
- <div class="panel">সম্পন্ন অর্ডার: <b>${delivered.length}</b></div>
- <div class="panel">সম্পন্ন বিক্রি: <b>${money(total)}</b></div>
- <div class="panel">মোট পণ্য: <b>${products.length}</b></div>`;
+ <div class="panel">ডেলিভারি: <b>${delivered.length}</b></div>
+ <div class="panel">সম্পন্ন বিক্রি: <b>${money(delivered.reduce((a,b)=>a+(b.total||0),0))}</b></div>
+ <div class="panel">পণ্য: <b>${products.length}</b></div>`;
 }
 
-/* 240 Demo products */
-const demoNames=[
+/* Demo catalog: 240 */
+const names=[
 "টি শার্ট","শার্ট","পাঞ্জাবি","জিন্স","প্যান্ট","জ্যাকেট","হুডি","শাড়ি",
 "কুর্তি","জুতা","স্যান্ডেল","ঘড়ি","চশমা","ব্যাগ","ওয়ালেট","বেল্ট",
-"মোবাইল কভার","হেডফোন","ইয়ারফোন","চার্জার","পাওয়ার ব্যাংক","কীবোর্ড",
-"মাউস","স্পিকার","ল্যাম্প","বালিশ","বেডশিট","তোয়ালে","কাপ","বোতল",
-"রান্নার পাত্র","ফ্রাই প্যান","কুকার","ছুরি সেট","টিফিন বক্স","খেলনা",
-"পুতুল","বল","পাজল","বই","খাতা","কলম","পেন্সিল","ব্যাকপ্যাক",
-"সানগ্লাস","স্কিন কেয়ার","ফেসওয়াশ","ক্রিম","শ্যাম্পু","সাবান",
-"পারফিউম","মেকআপ","লিপস্টিক","নেইল পলিশ","গয়না","নেকলেস",
-"ব্রেসলেট","কানের দুল","রিং","হোম ডেকর","ওয়াল ঘড়ি","ফুলদানি"
+"মোবাইল কভার","হেডফোন","ইয়ারফোন","চার্জার","পাওয়ার ব্যাংক","স্পিকার",
+"কীবোর্ড","মাউস","ল্যাম্প","বালিশ","বেডশিট","তোয়ালে","কাপ","বোতল",
+"রান্নার পাত্র","ফ্রাই প্যান","কুকার","টিফিন বক্স","খেলনা","পুতুল",
+"বল","পাজল","বই","খাতা","কলম","পেন্সিল","ব্যাকপ্যাক","সানগ্লাস",
+"ফেসওয়াশ","ক্রিম","শ্যাম্পু","সাবান","পারফিউম","মেকআপ","লিপস্টিক",
+"নেইল পলিশ","গয়না","নেকলেস","ব্রেসলেট","কানের দুল","রিং","ফুলদানি",
+"ওয়াল ঘড়ি","ডেকর","ব্রাশ","কিচেন","ম্যাট","বেবি ড্রেস"
 ];
+const cats=["ফ্যাশন","ইলেকট্রনিক্স","হোম","কিচেন","বিউটি","অ্যাক্সেসরিজ","খেলনা","স্টেশনারি"];
 
-const categories=[
-"ফ্যাশন","ইলেকট্রনিক্স","হোম","কিচেন","বিউটি","অ্যাক্সেসরিজ","খেলনা","স্টেশনারি"
-];
-
-function demoProduct(i){
- const name=demoNames[i%demoNames.length];
- const category=categories[i%categories.length];
+function demo(i){
+ const n=names[i%names.length],c=cats[i%cats.length];
  return {
  id:"demo_"+String(i+1).padStart(3,"0"),
- name:name+" "+(i+1),
- category,
- price:100+((i*137)%4900),
- image:"https://picsum.photos/seed/shop"+i+"/600/400",
- description:name+" এর মানসম্মত পণ্য। অনলাইনে অর্ডার করুন।"
+ name:n+" "+(i+1),category:c,price:100+(i*137%4900),
+ image:fallback("demo"+i),description:n+" এর সুন্দর ও মানসম্মত পণ্য।"
  };
 }
 
-window.importDemo=async()=>{
- if(!isAdmin()){message("অ্যাডমিন অনুমতি নেই।");return}
- const status=$("importStatus");
- status.textContent="পণ্য যোগ করা হচ্ছে...";
+window.seedProducts=async()=>{
+ if(!admin()){notice("অ্যাডমিন অনুমতি নেই");return}
+ const st=$("seedStatus");
+ st.textContent="পণ্য যোগ হচ্ছে...";
  try{
  for(let start=0;start<240;start+=20){
  const batch=writeBatch(db);
- for(let i=start;i<Math.min(start+20,240);i++){
- const p=demoProduct(i);
+ for(let i=start;i<start+20;i++){
+ const p=demo(i);
  batch.set(doc(db,"products",p.id),{
  name:p.name,category:p.category,price:p.price,image:p.image,
  description:p.description,updatedAt:Date.now()
  },{merge:true});
  }
  await batch.commit();
- status.textContent=(Math.min(start+20,240))+" / 240 পণ্য যোগ হয়েছে...";
+ st.textContent=Math.min(start+20,240)+" / 240";
  }
- status.textContent="২৪০টি পণ্য সফলভাবে যোগ করা হয়েছে!";
- await loadProducts();
- await loadAdmin();
- }catch(e){
- status.textContent="সমস্যা: "+e.message;
- }
+ st.textContent="২৪০টি পণ্য যোগ সম্পন্ন";
+ await loadProducts();loadAdmin();
+ }catch(e){st.textContent="সমস্যা: "+e.message}
 };
 
-/* Checkout */
-$("orderForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!user){message("লগইন করুন");return}
- if(!cart.length){message("কার্ট খালি");return}
+async function loadProducts(){
  try{
- const f=e.target;
- const fd=new FormData(f);
- const total=cart.reduce((a,b)=>a+b*b.qty*b.price,0);
- const items=cart.map(p=>({id:p.id,name:p.name,price:p.price,qty:p.qty}));
- const order={
- uid:user.uid,
- email:user.email||"",
- name:String(fd.get("name")).trim(),
- phone:String(fd.get("phone")).trim(),
- division:String(fd.get("division")).trim(),
- district:String(fd.get("district")).trim(),
- upazila:String(fd.get("upazila")).trim(),
- village:String(fd.get("village")).trim(),
- note:String(fd.get("note")||"").trim(),
- items,total,status:"Pending",createdAt:Date.now()
- };
- if(!order.name||!order.phone||!order.district||!order.upazila||!order.village){
- throw Error("সব প্রয়োজনীয় তথ্য পূরণ করুন।");
+ const s=await getDocs(collection(db,"products"));
+ products=s.docs.map(d=>({id:d.id,...d.data()}));
+ products.sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+ render();
+ }catch(e){
+ console.error(e);notice("পণ্য লোড সমস্যা: "+e.message);
  }
- await addDoc(collection(db,"orders"),order);
- cart=[];
- saveCart();
- f.reset();
- message("অর্ডার সফলভাবে জমা হয়েছে!");
- showProducts();
- }catch(e){message("অর্ডার সমস্যা: "+e.message)}
-});
+}
 
-/* Auth observer */
 onAuthStateChanged(auth,async u=>{
  user=u;
- $("authStatus").textContent=u?"👤 "+u.email:"👤 অতিথি";
- $("cartCount").textContent=cart.reduce((a,b)=>a+b.qty,0);
- if(u&&u.email===ADMIN_EMAIL){
- $("adminTools").classList.remove("hidden");
- }
+ $("authLabel").textContent=u?"👤 "+u.email:"👤 অতিথি";
  await loadProducts();
- const pid=new URLSearchParams(location.search).get("product");
- if(pid&&products.find(p=>p.id===pid))showDetail(pid);
- else showProducts();
+ const id=new URLSearchParams(location.search).get("product");
+ if(id&&products.find(p=>p.id===id))detail(id);
+ else home();
 });
 
 saveCart();
