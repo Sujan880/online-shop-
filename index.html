@@ -601,22 +601,25 @@ const names=[
 ];
 const cats=["ফ্যাশন","ইলেকট্রনিক্স","হোম","কিচেন","বিউটি","অ্যাক্সেসরিজ","খেলনা","স্টেশনারি"];
 
-// পণ্যের নাম অনুযায়ী মিলযুক্ত, অফলাইনেও প্রদর্শনযোগ্য আইকন-ছবি
+// পণ্যের নাম অনুযায়ী বাস্তব ফটোগ্রাফ খোঁজার জন্য keyword ভিত্তিক ছবি
 function productImage(name){
- const icons={
- "টি শার্ট":"👕","শার্ট":"👔","পাঞ্জাবি":"🥻","জিন্স":"👖","প্যান্ট":"👖","জ্যাকেট":"🧥","হুডি":"🧥","শাড়ি":"👗",
- "কুর্তি":"👗","জুতা":"👟","স্যান্ডেল":"🩴","ঘড়ি":"⌚","চশমা":"👓","ব্যাগ":"👜","ওয়ালেট":"👛","বেল্ট":"🧷",
- "মোবাইল কভার":"📱","হেডফোন":"🎧","ইয়ারফোন":"🎧","চার্জার":"🔌","পাওয়ার ব্যাংক":"🔋","স্পিকার":"🔊",
- "কীবোর্ড":"⌨️","মাউস":"🖱️","ল্যাম্প":"💡","বালিশ":"🛏️","বেডশিট":"🛏️","তোয়ালে":"🧺","কাপ":"☕","বোতল":"🧴",
- "রান্নার পাত্র":"🍲","ফ্রাই প্যান":"🍳","কুকার":"🍲","টিফিন বক্স":"🥡","খেলনা":"🧸","পুতুল":"🪆",
- "বল":"⚽","পাজল":"🧩","বই":"📚","খাতা":"📓","কলম":"🖊️","পেন্সিল":"✏️","ব্যাকপ্যাক":"🎒","সানগ্লাস":"🕶️",
- "ফেসওয়াশ":"🧴","ক্রিম":"🧴","শ্যাম্পু":"🧴","সাবান":"🧼","পারফিউম":"🌸","মেকআপ":"💄","লিপস্টিক":"💄",
- "নেইল পলিশ":"💅","গয়না":"💎","নেকলেস":"📿","ব্রেসলেট":"📿","কানের দুল":"💎","রিং":"💍","ফুলদানি":"🏺",
- "ওয়াল ঘড়ি":"🕰️","ডেকর":"🏠","ব্রাশ":"🖌️","কিচেন":"🍴","ম্যাট":"🧶","বেবি ড্রেস":"👶"
+ const keywords={
+ "টি শার্ট":"tshirt","শার্ট":"shirt","পাঞ্জাবি":"mens kurta","জিন্স":"blue jeans","প্যান্ট":"trousers",
+ "জ্যাকেট":"jacket","হুডি":"hoodie","শাড়ি":"saree","কুর্তি":"kurti","জুতা":"shoes","স্যান্ডেল":"sandals",
+ "ঘড়ি":"wristwatch","চশমা":"eyeglasses","ব্যাগ":"handbag","ওয়ালেট":"wallet","বেল্ট":"belt",
+ "মোবাইল কভার":"phone case","হেডফোন":"headphones","ইয়ারফোন":"earbuds","চার্জার":"phone charger","পাওয়ার ব্যাংক":"power bank",
+ "স্পিকার":"bluetooth speaker","কীবোর্ড":"computer keyboard","মাউস":"computer mouse","ল্যাম্প":"desk lamp","বালিশ":"pillow",
+ "বেডশিট":"bedsheet","তোয়ালে":"towel","কাপ":"coffee mug","বোতল":"water bottle","রান্নার পাত্র":"cooking pot",
+ "ফ্রাই প্যান":"frying pan","কুকার":"pressure cooker","টিফিন বক্স":"lunch box","খেলনা":"toy","পুতুল":"doll",
+ "বল":"football","পাজল":"jigsaw puzzle","বই":"book","খাতা":"notebook","কলম":"pen","পেন্সিল":"pencil",
+ "ব্যাকপ্যাক":"backpack","সানগ্লাস":"sunglasses","ফেসওয়াশ":"face wash","ক্রিম":"skin cream","শ্যাম্পু":"shampoo",
+ "সাবান":"soap","পারফিউম":"perfume bottle","মেকআপ":"makeup cosmetics","লিপস্টিক":"lipstick","নেইল পলিশ":"nail polish",
+ "গয়না":"jewelry","নেকলেস":"necklace","ব্রেসলেট":"bracelet","কানের দুল":"earrings","রিং":"ring jewelry",
+ "ফুলদানি":"flower vase","ওয়াল ঘড়ি":"wall clock","ডেকর":"home decor","ব্রাশ":"hair brush","কিচেন":"kitchen utensils",
+ "ম্যাট":"floor mat","বেবি ড্রেস":"baby clothes"
  };
- const emoji=icons[name]||"🛍️";
- const svg=`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"500\" height=\"500\" viewBox=\"0 0 500 500\"><rect width=\"500\" height=\"500\" fill=\"#e8f5f2\"/><circle cx=\"250\" cy=\"210\" r=\"145\" fill=\"#ffffff\"/><text x=\"250\" y=\"270\" text-anchor=\"middle\" font-size=\"180\">${emoji}</text><text x=\"250\" y=\"430\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"28\" fill=\"#087f72\">${name}</text></svg>`;
- return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+ const keyword=keywords[name]||"shop product";
+ return "https://loremflickr.com/600/600/"+encodeURIComponent(keyword);
 }
 
 function demo(i){
