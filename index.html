@@ -601,12 +601,36 @@ const names=[
 ];
 const cats=["ফ্যাশন","ইলেকট্রনিক্স","হোম","কিচেন","বিউটি","অ্যাক্সেসরিজ","খেলনা","স্টেশনারি"];
 
+// পণ্যের নাম অনুযায়ী প্রাসঙ্গিক ছবি নির্বাচন
+function productImage(name){
+ const imageTags={
+ "টি শার্ট":"tshirt","শার্ট":"shirt","পাঞ্জাবি":"kurta","জিন্স":"jeans",
+ "প্যান্ট":"pants","জ্যাকেট":"jacket","হুডি":"hoodie","শাড়ি":"saree",
+ "কুর্তি":"kurti","জুতা":"shoes","স্যান্ডেল":"sandals","ঘড়ি":"watch",
+ "চশমা":"eyeglasses","ব্যাগ":"handbag","ওয়ালেট":"wallet","বেল্ট":"belt",
+ "মোবাইল কভার":"phonecase","হেডফোন":"headphones","ইয়ারফোন":"earbuds",
+ "চার্জার":"phonecharger","পাওয়ার ব্যাংক":"powerbank","স্পিকার":"speaker",
+ "কীবোর্ড":"keyboard","মাউস":"computer mouse","ল্যাম্প":"lamp","বালিশ":"pillow",
+ "বেডশিট":"bedsheet","তোয়ালে":"towel","কাপ":"mug","বোতল":"water bottle",
+ "রান্নার পাত্র":"cookware","ফ্রাই প্যান":"frying pan","কুকার":"cooker",
+ "টিফিন বক্স":"lunchbox","খেলনা":"toy","পুতুল":"doll","বল":"ball",
+ "পাজল":"puzzle","বই":"book","খাতা":"notebook","কলম":"pen","পেন্সিল":"pencil",
+ "ব্যাকপ্যাক":"backpack","সানগ্লাস":"sunglasses","ফেসওয়াশ":"face wash",
+ "ক্রিম":"cream skincare","শ্যাম্পু":"shampoo","সাবান":"soap","পারফিউম":"perfume",
+ "মেকআপ":"makeup","লিপস্টিক":"lipstick","নেইল পলিশ":"nail polish",
+ "গয়না":"jewelry","নেকলেস":"necklace","ব্রেসলেট":"bracelet","কানের দুল":"earrings",
+ "রিং":"ring jewelry","ফুলদানি":"vase","ওয়াল ঘড়ি":"wall clock","ডেকর":"home decor",
+ "ব্রাশ":"brush","কিচেন":"kitchen utensil","ম্যাট":"mat","বেবি ড্রেস":"baby clothes"
+ };
+ const tag=imageTags[name]||"shopping product";
+ return "https://loremflickr.com/500/500/"+encodeURIComponent(tag);
+}
 function demo(i){
  const n=names[i%names.length],c=cats[i%cats.length];
  return {
  id:"demo_"+String(i+1).padStart(3,"0"),
  name:n+" "+(i+1),category:c,price:100+(i*137%4900),
- image:fallback("demo"+i),description:n+" এর সুন্দর ও মানসম্মত পণ্য।"
+ image:productImage(n),description:n+" এর সুন্দর ও মানসম্মত পণ্য।"
  };
 }
 
