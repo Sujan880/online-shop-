@@ -203,7 +203,10 @@ header{position:sticky;top:0;z-index:50}
 <input name="price" type="text" inputmode="decimal" required placeholder="বর্তমান দাম (বাংলা বা ইংরেজি সংখ্যা)">
 <input name="oldPrice" type="text" inputmode="decimal" placeholder="পুরনো দাম (ছাড় দেখাতে, ঐচ্ছিক)">
 <input name="stock" type="text" inputmode="numeric" placeholder="স্টক সংখ্যা (ফাঁকা = সীমাহীন, 0 = স্টক শেষ)">
-<input name="image" placeholder="ছবির URL">
+<label class="small">📷 গ্যালারি থেকে ছবি নিন (অথবা নিচে লিংক দিন)</label>
+<input id="imgFile" type="file" accept="image/*">
+<img id="imgPrev" alt="" style="display:none;width:120px;height:120px;object-fit:cover;border-radius:10px;margin:5px 0">
+<input name="image" placeholder="অথবা ছবির URL">
 <textarea name="description" placeholder="বিবরণ"></textarea>
 <button class="btn full" type="submit">সংরক্ষণ করুন</button>
 <button class="gray full" type="button" onclick="clearPF()" style="margin-top:8px">ফর্ম পরিষ্কার</button>
@@ -348,7 +351,7 @@ function render(){
  $("products").innerHTML=list.map(p=>`
  <article class="product">
  ${discPct(p)?`<span class="corner">-${toBn(discPct(p))}%</span>`:""}
- <img loading="lazy" src="${safe(p.image||fallback(p.id))}" onerror="this.src='${fallback(p.id)}'">
+ <img referrerpolicy="no-referrer" loading="lazy" src="${safe(p.image||fallback(p.id))}" onerror="this.src='${fallback(p.id)}'">
  <div class="info">
  <h3>${safe(p.name)}</h3>
  ${priceHTML(p)}
@@ -368,7 +371,7 @@ function render(){
 }
 
 function fallback(id){
- return "https://picsum.photos/seed/"+encodeURIComponent(id||"shop")+"/500/500";
+ return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500"><rect width="100%" height="100%" fill="#e8f5f2"/><text x="50%" y="50%" fill="#087f72" font-size="30" text-anchor="middle" font-family="Arial">ছবি নেই</text></svg>');
 }
 
 window.addCart=id=>{
@@ -421,7 +424,7 @@ window.wishToggle=id=>{
 function renderWish(){
  const list=products.filter(p=>wishlist.includes(p.id));
  $("wishContent").innerHTML=list.map(p=>`
- <article class="product"><img src="${safe(p.image||fallback(p.id))}" onerror="this.src='${fallback(p.id)}'">
+ <article class="product"><img referrerpolicy="no-referrer" src="${safe(p.image||fallback(p.id))}" onerror="this.src='${fallback(p.id)}'">
  <div class="info"><h3>${safe(p.name)}</h3>${priceHTML(p)}${stockHTML(p)}
  <button class="btn full" onclick="addCart('${safe(p.id)}')">কার্টে যোগ</button>
  <button class="gray full" style="margin-top:8px" onclick="wishToggle('${safe(p.id)}')">পছন্দ থেকে সরান</button>
@@ -448,7 +451,7 @@ window.detail=id=>{
  $("detail").innerHTML=`
  <button class="gray" onclick="home()">← ফিরে যান</button>
  <div style="max-width:600px;margin:auto">
- <img src="${safe(p.image||fallback(p.id))}" style="width:100%;max-height:450px;object-fit:contain" onerror="this.src='${fallback(p.id)}'">
+ <img referrerpolicy="no-referrer" src="${safe(p.image||fallback(p.id))}" style="width:100%;max-height:450px;object-fit:contain" onerror="this.src='${fallback(p.id)}'">
  <h2>${safe(p.name)}</h2>${priceHTML(p)}${stockHTML(p)}
  <p>${safe(p.description||"")}</p>
  <p class="small">${safe(p.category||"")}</p>
@@ -549,18 +552,19 @@ $("productForm").addEventListener("submit",async e=>{
  const f=e.target,id=f.elements.id.value.trim()||"p_"+Date.now();
  const pr=Number(bn2en(f.elements.price.value));
  if(isNaN(pr)||pr<0){notice("দাম সঠিকভাবে লিখুন");return}
+ const imgVal=pendingImg||f.elements.image.value.trim();
  const data={
  name:f.elements.name.value.trim(),category:f.elements.category.value.trim(),
  price:pr,oldPrice:Number(bn2en(f.elements.oldPrice.value))||0,
- stock:f.elements.stock.value.trim()===""?null:Number(bn2en(f.elements.stock.value)),image:f.elements.image.value.trim(),
+ stock:f.elements.stock.value.trim()===""?null:Number(bn2en(f.elements.stock.value)),...(imgVal?{image:imgVal}:{}),
  description:f.elements.description.value.trim(),updatedAt:Date.now()
  };
  await setDoc(doc(db,"products",id),data,{merge:true});
- notice("পণ্য সংরক্ষণ হয়েছে");f.reset();await loadProducts();loadAdmin();
+ notice("পণ্য সংরক্ষণ হয়েছে");f.reset();resetImg();await loadProducts();loadAdmin();
  }catch(e){notice("পণ্য: "+e.message)}
 });
 
-window.clearPF=()=>{$("productForm").reset();};
+window.clearPF=()=>{$("productForm").reset();resetImg();};
 
 window.editP=id=>{
  const p=products.find(x=>x.id===id);
@@ -569,7 +573,9 @@ window.editP=id=>{
  f.elements.id.value=p.id;f.elements.name.value=p.name;
  f.elements.category.value=p.category;f.elements.price.value=p.price;
  f.elements.oldPrice.value=p.oldPrice||"";f.elements.stock.value=(p.stock===undefined||p.stock===null)?"":p.stock;
- f.elements.image.value=p.image||"";f.elements.description.value=p.description||"";
+ resetImg();const im=p.image||"";
+ if(im.startsWith("data:")){f.elements.image.value="";showPrev(im)}
+ else{f.elements.image.value=im;if(im)showPrev(im)}f.elements.description.value=p.description||"";
  window.scrollTo(0,0);
 };
 
@@ -740,6 +746,33 @@ window.deleteAllProducts=async()=>{
  }catch(e){st.textContent="সমস্যা: "+e.message}
 };
 
+let pendingImg="";
+function showPrev(src){const i=$("imgPrev");i.src=src;i.style.display="block"}
+function resetImg(){pendingImg="";$("imgFile").value="";const i=$("imgPrev");i.removeAttribute("src");i.style.display="none"}
+$("imgFile").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ const rd=new FileReader();
+ rd.onload=()=>{
+  const im=new Image();
+  im.onload=()=>{
+   const M=600,r=Math.min(1,M/Math.max(im.width,im.height));
+   const c=document.createElement("canvas");
+   c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);
+   const x=c.getContext("2d");
+   x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+   x.drawImage(im,0,0,c.width,c.height);
+   let q=0.75,d=c.toDataURL("image/jpeg",q);
+   while(d.length>600000&&q>0.3){q-=0.1;d=c.toDataURL("image/jpeg",q)}
+   pendingImg=d;showPrev(d);
+   notice("ছবি প্রস্তুত ("+Math.round(d.length/1024)+" KB)");
+  };
+  im.onerror=()=>notice("ছবিটি পড়া যায়নি");
+  im.src=rd.result;
+ };
+ rd.readAsDataURL(file);
+});
+
 window.toggleSearch=()=>{
  const b=$("searchBar");b.classList.toggle("open");
  if(b.classList.contains("open")){home();$("search").focus();}
@@ -750,7 +783,7 @@ let si=0,st;
 function slider(){
  const l=products.filter((_,i)=>i%Math.max(1,Math.floor(products.length/10))===0).slice(0,10);
  $("slider").classList.toggle("hidden",!l.length);
- $("slider").innerHTML=l.map((p,i)=>`<div class="slide${i===0?" on":""}" onclick="detail('${safe(p.id)}')"><img src="${safe(p.image||fallback(p.id))}" onerror="this.src='${fallback(p.id)}'"><div>${safe(p.name)} · ${money(p.price)}</div></div>`).join("");
+ $("slider").innerHTML=l.map((p,i)=>`<div class="slide${i===0?" on":""}" onclick="detail('${safe(p.id)}')"><img referrerpolicy="no-referrer" src="${safe(p.image||fallback(p.id))}" onerror="this.src='${fallback(p.id)}'"><div>${safe(p.name)} · ${money(p.price)}</div></div>`).join("");
  si=0;clearInterval(st);
  st=setInterval(()=>{
   const s=document.querySelectorAll(".slide");
